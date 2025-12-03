@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação Final - Programação Web 🚀</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* --- CSS OTIMIZADO --- */
+        :root {
+            --cor-principal: #3f51b5; /* Azul Índigo Profissional */
+            --cor-acento: #ff4081; /* Rosa Vibrante */
+            --cor-fundo: #e8eaf6; /* Azul claro suave */
+            --cor-card: #ffffff;
+            --cor-texto: #212121;
+            --cor-sucesso: #4caf50;
+            --cor-alerta: #ff9800;
+            --cor-erro: #f44336;
+            --cor-codigo-fundo: #2b2b2b;
+            --cor-codigo-texto: #eeeeee;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 40px 20px; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            font-size: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px; /* Menor para focar na questão única */
+        }
+
+        .card {
+            background-color: var(--cor-card);
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 45px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        /* Títulos */
+        h1 {
+            color: var(--cor-principal);
+            border-bottom: 5px solid var(--cor-acento);
+            padding-bottom: 18px;
+            margin-top: 0;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        h2 {
+            color: var(--cor-principal);
+            font-size: 2rem;
+            border-bottom: 1px solid var(--cor-acento);
+            padding-bottom: 12px;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+        h3 {
+            color: var(--cor-acento);
+            font-weight: 500;
+            font-size: 1.5rem;
+        }
+
+        /* Campos de Entrada e Select */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--cor-texto);
+            font-size: 1.1rem;
+        }
+        input[type="text"], input[type="password"], select {
+            padding: 15px;
+            border: 1px solid #9e9e9e;
+            border-radius: 8px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        input[type="text"]:focus, input[type="password"]:focus, select:focus {
+            border-color: var(--cor-acento);
+            box-shadow: 0 0 10px rgba(255, 64, 129, 0.4);
+            outline: none;
+        }
+
+        /* Botões */
+        .btn {
+            padding: 16px 40px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 40px; 
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.1s;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-primary {
+            background-color: var(--cor-principal);
+            color: white;
+        }
+        .btn-success {
+            background-color: var(--cor-acento);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #303f9f;
+        }
+        .btn-success:hover {
+            background-color: #e91e63;
+        }
+        
+        /* Lista de Instruções */
+        #instrucoes ul {
+            list-style: none; 
+            padding-left: 0;
+        }
+        #instrucoes li {
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            background: #f3f5ff; 
+            border-left: 6px solid var(--cor-principal);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 1.05rem;
+        }
+        #instrucoes li strong {
+            color: var(--cor-principal);
+        }
+
+        /* Estilo para o Bloco de Código */
+        .codigo-exemplo {
+            background-color: var(--cor-codigo-fundo);
+            color: var(--cor-codigo-texto);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Fira Code', monospace;
+            white-space: pre-wrap;
+            margin: 25px 0;
+            font-size: 0.9rem;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        .codigo-exemplo code {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Questão e Alternativas */
+        .questao-completa {
+            padding: 5px; 
+            margin-bottom: 20px;
+        }
+        .questao-completa h3 {
+            color: var(--cor-principal);
+            font-size: 1.6rem;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border: none; 
+        }
+        .questao-container p {
+            font-size: 1.1rem; 
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+        .contexto-dica {
+            font-style: italic;
+            color: #4a5a6b;
+            border-left: 4px solid var(--cor-alerta);
+            padding: 15px;
+            margin: 15px 0 25px 0;
+            line-height: 1.5;
+            background-color: #fffde7;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        #alternativas-container {
+            list-style: none; 
+            padding-left: 0;
+        }
+
+        .alternativa {
+            border: 2px solid #cfd8dc;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            line-height: 1.4;
+            font-size: 1.05rem;
+        }
+        .alternativa:hover {
+            background-color: #f7f9fd;
+            border-color: var(--cor-principal);
+        }
+        .alternativa input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--cor-acento);
+            flex-shrink: 0;
+        }
+        .alternativa input[type="radio"]:checked ~ span {
+            font-weight: 700;
+            color: var(--cor-principal);
+        }
+        
+        /* Estilo crucial para tags <code> dentro de span/label */
+        .alternativa span code {
+            font-family: 'Fira Code', monospace;
+            background-color: #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 1em;
+            color: var(--cor-codigo-fundo);
+            font-weight: normal;
+        }
+        
+        /* Alerta de erro */
+        #alerta-obrigatorio {
+            border: 2px solid var(--cor-erro) !important;
+            background-color: #ffebee !important;
+            color: var(--cor-erro) !important;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        /* Estilos do Professor */
+        #tabela-resultados {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+        #tabela-resultados th, #tabela-resultados td {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            text-align: left;
+        }
+        #tabela-resultados th {
+            background-color: var(--cor-principal);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        #tabela-resultados tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        .estatisticas-box {
+            background-color: #e0f7fa; 
+            border: 3px solid var(--cor-principal);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .estatisticas-box h4 {
+            color: var(--cor-principal);
+            margin-top: 0;
+            border-bottom: 2px dashed #90a4ae;
+            padding-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .estatisticas-box p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+        
+        /* NOVO: Bloqueio de cópia para o gabarito */
+        .bloquear-copia-gabarito #conclusao-gabarito span {
+            user-select: none !important;
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+        }
+        .bloquear-copia-gabarito #conclusao-gabarito p span, 
+        .bloquear-copia-gabarito #conclusao-gabarito p strong {
+             /* Aumenta a proteção contra cópia direta de texto */
+             text-shadow: 0 0 5px rgba(0, 0, 0, 0.5) !important;
+             filter: blur(0.5px);
+        }
+        
+        /* Mobile View */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            .card {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 2rem;
+                padding-bottom: 12px;
+            }
+            .btn {
+                width: 100%;
+                margin-top: 20px;
+            }
+        }
+
+        /* BLOQUEIO DE PRINT/IMPRESSÃO (Mídia Print) */
+        @media print {
+            * {
+                visibility: hidden !important;
+                background-color: black !important;
+                color: black !important;
+                text-shadow: none !important;
+                box-shadow: none !important;
+            }
+            body::before {
+                content: "🚫 Conteúdo bloqueado para impressão/captura.";
+                visibility: visible !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: black !important;
+                color: white !important;
+                z-index: 99999;
+                text-align: center;
+                font-size: 3rem;
+                padding-top: 40vh;
+            }
+            
+             #conclusao-gabarito {
+                visibility: hidden !important;
+                display: none !important; 
+            }
+        }
+    </style>
+</head>
+<body class="desabilitar-copia" oncontextmenu="return false;">
+
+<div id="bloqueio-alerta" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(244, 67, 54, 0.98);
+    color: white;
+    z-index: 10000;
+    display: none; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.8rem;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+">
+    <h2>🚨 VIOLAÇÃO DE SEGURANÇA DETECTADA! 🚨</h2>
+    <p>Você tentou sair da tela (foco perdido), trocar de aba, ou copiar/imprimir o conteúdo da prova.</p>
+    <p style="color: yellow; font-weight: bold; margin-top: 20px;">
+        A prova será <strong>REINICIADA</strong> automaticamente.
+    </p>
+    <button onclick="retornarParaInstrucoes()" class="btn btn-primary" style="margin-top: 40px; background-color: white; color: var(--cor-erro);">
+        <i class="fas fa-redo-alt"></i> Entendi e Reiniciar
+    </button>
+</div>
+
+<div class="container">
+    
+    <section id="pagina-inicial" class="card">
+        <h1>Avaliação Final - Programação Web 🚀</h1>
+        <p>Preencha seus dados de <strong>Identificação</strong> para prosseguir.</p>
+        <hr>
+        <form id="form-inicial">
+            <div>
+                <label for="nome"><i class="fas fa-user"></i> Nome do Aluno:</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+            <div style="margin-top: 20px;">
+                <label for="ra"><i class="fas fa-id-card"></i> RA:</label>
+                <input type="text" id="ra" name="ra" required>
+            </div>
+            <div style="margin-top: 20px;">
+                <label for="turma"><i class="fas fa-users"></i> Turma:</label>
+                <select id="turma" name="turma" required>
+                    <option value="" disabled selected>Selecione sua Turma</option>
+                    <option value="2ª SÉRIE B">2ª SÉRIE B</option>
+                    <option value="3ª SÉRIE A">3ª SÉRIE A</option>
+                    <option value="3ª SÉRIE B">3ª SÉRIE B</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-arrow-right"></i> Prosseguir para as Instruções
+            </button>
+        </form>
+        
+        <p style="text-align: right; margin-top: 25px;">
+            <a href="#" id="link-professor" style="color: #666; font-size: 0.9rem;">Área do Professor <i class="fas fa-lock"></i></a>
+        </p>
+    </section>
+
+    <section id="instrucoes" class="card hidden">
+        <h2>Instruções da Prova</h2>
+        <p>Leia atentamente as regras para garantir a validade de sua avaliação.</p>
+        <hr>
+        <ul>
+            <li><i class="fas fa-check-circle" style="color: var(--cor-sucesso);"></i> <strong>Obrigatório:</strong> A avaliação possui <strong>10 questões (sorteadas)</strong>. Responda todas.</li>
+            <li><i class="fas fa-shield-alt" style="color: var(--cor-erro);"></i> <strong>Segurança Anti-Fraude:</strong> Sair da tela, trocar de aba, ou tentar copiar/imprimir <strong>reiniciará</strong> a prova. Mantenha o foco total!</li>
+            <li><i class="fas fa-exclamation-triangle" style="color: var(--cor-alerta);"></i> <strong>Tentativa Única:</strong> Após finalizar, seu <strong>RA não poderá</strong> ser usado para refazer a prova.</li>
+            <li><i class="fas fa-arrow-right" style="color: var(--cor-principal);"></i> <strong>Navegação:</strong> Você responderá a uma questão por vez e só poderá avançar.</li>
+            <li><i class="fas fa-clock" style="color: var(--cor-principal);"></i> <strong>Foco:</strong> A prova deve ser concluída em um único período de foco ininterrupto.</li>
+        </ul>
+        <p style="margin-top: 30px; font-weight: bold; font-size: 1.1rem; color: var(--cor-acento);">Ao clicar em "Iniciar Prova", a primeira questão será exibida.</p>
+        <button id="btn-iniciar-prova" class="btn btn-success">
+            <i class="fas fa-play"></i> Iniciar Prova
+        </button>
+    </section>
+
+    <section id="prova" class="card hidden">
+        <h2><span id="titulo-questao-atual"></span></h2>
+        <div id="dados-aluno" style="margin-bottom: 25px; font-style: italic; color: var(--cor-principal); font-size: 1rem; padding: 10px 0; border-bottom: 1px dashed #cfd8dc; font-weight: 500;"></div>
+        
+        <form id="form-questao-unica"> 
+            <div id="area-questao" class="questao-container">
+                </div>
+            
+            <div id="alerta-obrigatorio" class="card hidden" style="padding: 15px; margin-top: 20px;">
+                🚨 Por favor, selecione uma alternativa antes de prosseguir.
+            </div>
+
+            <div id="botoes-navegacao" style="text-align: right;">
+                <button type="button" id="btn-proximo" class="btn btn-primary" onclick="proximaQuestao()">
+                    Próxima Questão <i class="fas fa-arrow-right"></i>
+                </button>
+                <button type="button" id="btn-finalizar" class="btn btn-success hidden" onclick="proximaQuestao()">
+                    Finalizar Prova <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section id="conclusao" class="card hidden" style="text-align: center;">
+        <h2>Prova Finalizada com Sucesso! 🎉</h2>
+        <p style="font-size: 1.1rem;">Obrigado por completar a avaliação.</p>
+        <p style="font-size: 1.3rem; font-weight: bold; color: var(--cor-principal); margin-top: 30px;">
+            Sua nota será divulgada em breve.
+        </p>
+    </section>
+    
+    <section id="conclusao-gabarito" class="card hidden">
+        <h2 style="text-align: center;"><i class="fas fa-medal"></i> Resultado Final e Gabarito</h2>
+        <div id="resumo-nota" style="text-align: center; margin-bottom: 30px; padding: 20px; background-color: #f0f4c3; border-radius: 10px;">
+            </div>
+        
+        <h3><i class="fas fa-book-reader"></i> Gabarito Detalhado</h3>
+        <p style="font-style: italic; color: var(--cor-principal);">Revise suas respostas. Conteúdo abaixo está protegido contra cópia e impressão.</p>
+        
+        <div id="gabarito-detalhado-container">
+            </div>
+        
+        <button id="btn-voltar-inicio" class="btn btn-primary" style="margin-top: 40px; width: 100%;" onclick="retornarParaInstrucoes(true)">
+            <i class="fas fa-home"></i> Voltar ao Início
+        </button>
+    </section>
+
+    <section id="area-professor" class="card hidden">
+        <h2>Área de Acesso do Professor 🔒</h2>
+        <form id="form-professor">
+            <div style="margin-bottom: 20px;">
+                <label for="senha-professor"><i class="fas fa-key"></i> Senha de Acesso:</label>
+                <input type="password" id="senha-professor" name="senha-professor" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 0;">
+                <i class="fas fa-sign-in-alt"></i> Acessar Resultados
+            </button>
+        </form>
+        <p id="alerta-senha" style="color: var(--cor-erro); margin-top: 15px;" class="hidden">
+            <i class="fas fa-times-circle"></i> Senha incorreta. Tente novamente.
+        </p>
+
+        <div id="resultados-professor" class="hidden">
+            <h3 style="margin-top: 40px;"><i class="fas fa-chart-bar"></i> Resultados Agrupados por Turma</h3>
+            <p style="font-style: italic; font-size: 0.9rem; margin-bottom: 20px;">Os resultados são armazenados localmente no seu navegador. Para backup, copie e cole o conteúdo da tabela.</p>
+            
+            <div id="resultados-por-turma">
+            </div>
+            
+            <div class="estatisticas-box">
+                <h4>Status de Tentativas Únicas (RAs Concluídos)</h4>
+                <div id="ras-completos-status"></div>
+            </div>
+
+            <button id="btn-limpar-resultados" class="btn btn-primary" style="background-color: var(--cor-erro); margin-top: 30px;">
+                <i class="fas fa-trash-alt"></i> Limpar Todos os Resultados
+            </button>
+            <button id="btn-limpar-ras-unicos" class="btn btn-primary" style="background-color: var(--cor-alerta); margin-top: 15px;">
+                <i class="fas fa-eraser"></i> Resetar Tentativas Únicas (Liberar RAs)
+            </button>
+        </div>
+    </section>
+</div>
+
+<script>
+    // --- Variáveis Globais de Controle ---
+    let dadosAluno = {};
+    let questoesEmbaralhadas = [];
+    let indiceQuestaoAtual = 0; 
+    let respostasAluno = []; 
+    let provaIniciada = false;
+    
+    // VARIÁVEL DE SEGURANÇA: Senha para o Professor
+    // 🚨 OBRIGATÓRIO: ALTERE ESSA SENHA PARA ALGO SEGURO!
+    const SENHA_PROFESSOR = "Vinii@123"; 
+
+    // 🚨 IMPORTANTE: COLE A URL DE IMPLANTAÇÃO (ENDPOINT) DO SEU GOOGLE APPS SCRIPT AQUI 🚨
+    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzcI6RC02JjvUqgG5cLno2m_Bf3NDuekG8ZgK1vnQ1b8tM0DY217v8aCGxRLtlnQkvd/exec"; 
+    
+    // --- CHAVES DE LOCAL STORAGE ---
+    const CHAVE_LOCAL_STORAGE = "resultadosProvaWeb"; // Para os resultados salvos (tabela do professor)
+    const CHAVE_RA_COMPLETOS = "rasCompletosProvaWeb"; // Para controle de tentativa única por RA
+
+    // --- Banco de Questões (CORRIGIDO PARA QUESTÃO 9) ---
+    const bancoQuestoes = [
+        // Questão 1 (HTML - Head vs Body)
+        {
+            id: 1,
+            // DICA MELHORADA
+            contexto: `Dica de HTML: Lembre-se da diferença entre o que o navegador usa para si (metadados e configurações) e o que ele deve exibir como conteúdo principal da página.`,
+            enunciado: `O <strong>HTML</strong> é a linguagem fundamental para estruturar o conteúdo. A tag <code>&lt;title&gt;</code> define o texto que aparece na aba do navegador, enquanto a tag <code>&lt;h1&gt;</code> define o cabeçalho principal visível ao usuário. Qual será o texto exibido na tela do navegador como o <strong>título de maior destaque</strong>?
+            <div class="codigo-exemplo">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Minha Avaliação&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Resultado Final&lt;/h1&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Detalhes do aluno...&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>`,
+            alternativas: [
+                "O texto \"Minha Avaliação\" (definido em <code>&lt;title&gt;</code>).",
+                "O texto \"Resultado Final\" (definido em <code>&lt;h1&gt;</code>).",
+                "O texto \"Detalhes do aluno...\" (definido em <code>&lt;p&gt;</code>).",
+                "Todo o conteúdo dentro da tag <code>&lt;head&gt;</code>."
+            ],
+            respostaCorreta: "O texto \"Resultado Final\" (definido em <code>&lt;h1&gt;</code>)."
+        },
+        // Questão 2 (HTML - Semântica)
+        {
+            id: 2,
+            // DICA MELHORADA
+            contexto: `Dica de HTML: Para manter a <strong>Semântica</strong>, a tag escolhida deve classificar o conteúdo. Qual tag é universalmente usada para definir um bloco de texto que não é um título, lista ou citação?`,
+            enunciado: `Na criação de documentos HTML, a <strong>semântica</strong> exige que se use a tag correta para o tipo de conteúdo. Se você precisa exibir um bloco de texto corrido como "Introdução ao Web Design" no corpo da página, qual é a tag <strong>HTML correta</strong> que deve ser utilizada para manter a estrutura padrão?`,
+            alternativas: [
+                "A tag de cabeçalho <code>&lt;h1&gt;</code>.",
+                "A tag de parágrafo <code>&lt;p&gt;</code>.",    
+                "A tag de cabeçalho secundário <code>&lt;h2&gt;</code>.",
+                "A tag de lista <code>&lt;li&gt;</code>."
+            ],
+            respostaCorreta: "A tag de parágrafo <code>&lt;p&gt;</code>."
+        },
+        // Questão 3 (CSS - ID Selector)
+        {
+            id: 3,
+            // DICA MELHORADA
+            contexto: `Dica de CSS: Seletores de <strong>ID (#)</strong> são os mais específicos e devem ser usados apenas uma vez por página, enquanto classes (<code>.</code>) podem ser usadas múltiplas vezes.`,
+            enunciado: `Em <strong>CSS</strong>, os seletores são cruciais para aplicar estilos. Para estilizar um elemento de forma <strong>única e exclusiva</strong>, geralmente usamos o seletor de <strong>ID</strong>. Qual seletor CSS será usado para aplicar um estilo <strong>somente</strong> ao parágrafo que possui o atributo <code>id="alerta"</code> no código abaixo?
+            <div class="codigo-exemplo">
+&lt;p class="aviso"&gt;Atenção!&lt;/p&gt;
+&lt;p id="alerta"&gt;Erro crítico.&lt;/p&gt;
+            </div>`,
+            alternativas: [
+                "O seletor de classe .aviso.",
+                "O seletor de tag p.",
+                "O seletor de ID #alerta.",
+                "O seletor universal *."
+            ],
+            respostaCorreta: "O seletor de ID #alerta."
+        },
+        // Questão 4 (CSS - Property: color)
+        {
+            id: 4,
+            // DICA MELHORADA
+            contexto: `Dica de CSS: No mundo do CSS, 'color' e 'background-color' controlam aspectos visuais distintos: um para o conteúdo (texto) e outro para a área do elemento.`,
+            enunciado: `O <strong>CSS</strong> permite controlar propriedades visuais de forma precisa. No bloco de estilo a seguir, a propriedade <strong>color</strong> é definida como "green" (verde). Qual é o resultado prático desta propriedade na visualização do texto dentro da tag <code>&lt;h1&gt;</code>?
+            <div class="codigo-exemplo">
+h1 {
+&nbsp;&nbsp;&nbsp;&nbsp;color: green;
+&nbsp;&nbsp;&nbsp;&nbsp;background-color: white;
+}
+            </div>`,
+            alternativas: [
+                "Define o espaçamento externo do elemento (margin).",
+                "Define a cor de fundo do elemento (background-color).",
+                "Define a cor principal da fonte (texto).",
+                "Define o tamanho e o tipo da fonte (font)."
+            ],
+            respostaCorreta: "Define a cor principal da fonte (texto)."
+        },
+        // Questão 5 (HTML - Link Tag)
+        {
+            id: 5,
+            // DICA MELHORADA
+            contexto: `Dica de HTML: A tag de âncora (<code>&lt;a&gt;</code>) precisa de um atributo que funcione como um "ponteiro" para o recurso de destino. Pense em como você referencia um local.`,
+            enunciado: `Para criar um <strong>hiperlink</strong> (link clicável) em HTML, utilizamos a tag de âncora (<code>&lt;a&gt;</code>). Esta tag exige um atributo que especifica a <strong>URL de destino</strong> para onde o navegador deve navegar. Qual é o atributo que deve ser usado para definir o endereço no código abaixo?
+            <div class="codigo-exemplo">
+&lt;a _______="https://www.google.com"&gt;Ir para o Google&lt;/a&gt;
+            </div>`,
+            alternativas: [
+                "O atributo src.",
+                "O atributo link.",
+                "O atributo href.",
+                "O atributo rel."
+            ],
+            respostaCorreta: "O atributo href."
+        },
+        // Questão 6 (JS - Math)
+        {
+            id: 6,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: O operador de adição (<code>+</code>) pode somar valores numéricos. Siga a ordem de execução do código, de cima para baixo.`,
+            enunciado: `<strong>JavaScript</strong> é a linguagem de programação que adiciona comportamento dinâmico. Considere a execução do código JS abaixo, que utiliza o operador de <strong>adição</strong>. Qual será o valor final armazenado na variável <strong>resultado</strong> após as operações serem concluídas?
+            <div class="codigo-exemplo">
+let numero1 = 10;
+let numero2 = 5;
+let resultado = numero1 + numero2;
+            </div>`,
+            alternativas: [
+                "5",
+                "10",
+                "50",
+                "15"
+            ],
+            respostaCorreta: "15"
+        },
+        // Questão 7 (JS - Conditional)
+        {
+            id: 7,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: Estruturas condicionais (if/else) decidem qual bloco de código executar. A condição é 'idade maior ou igual a 18'.`,
+            enunciado: `As estruturas condicionais <strong>if...else</strong> são usadas para executar blocos de código com base em uma condição. Analisando o código JavaScript, a condição <code>(idade >= 18)</code> é avaliada. O que será <strong>exibido no console</strong> após a execução deste código?
+            <div class="codigo-exemplo">
+let idade = 17;
+
+if (idade >= 18) {
+&nbsp;&nbsp;&nbsp;&nbsp;console.log("Pode tirar carteira");
+} else {
+&nbsp;&nbsp;&nbsp;&nbsp;console.log("Ainda não pode");
+}
+            </div>`,
+            alternativas: [
+                "O código produzirá um erro de sintaxe.",
+                "O texto \"Pode tirar carteira\".",
+                "O texto \"Ainda não pode\".",
+                "O valor numérico 17."
+            ],
+            respostaCorreta: "O texto \"Ainda não pode\"."
+        },
+        // Questão 8 (JS - Function/Alert)
+        {
+            id: 8,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: A função 'alert()' exibe o texto resultante da **concatenação** de strings (usando o <code>+</code>) com o valor da variável 'nome'.`,
+            enunciado: `<strong>Funções</strong> em JavaScript são essenciais para modularizar o código. No exemplo, a função <strong>saudar()</strong> utiliza concatenação para exibir uma mensagem interativa no pop-up (alert). Se você chamar <strong>saudar()</strong>, qual será a <strong>mensagem de alerta exata</strong> (pop-up) exibida na tela?
+            <div class="codigo-exemplo">
+function saudar() {
+&nbsp;&nbsp;&nbsp;&nbsp;let nome = "Maria";
+&nbsp;&nbsp;&nbsp;&nbsp;alert("Olá, " + nome + "!");
+}
+
+saudar();
+            </div>`,
+            alternativas: [
+                "O texto estático \"saudar()\".",
+                "O texto \"Olá, Maria!\".",
+                "O texto \"Olá, !\" (sem o nome).",
+                "O valor da variável nome (\"Maria\")."
+            ],
+            respostaCorreta: "O texto \"Olá, Maria!\"."
+        },
+        // Questão 9 (JS/DOM - getElementById)
+        {
+            id: 9,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript/DOM: O DOM é a interface. Para selecionar um elemento pelo seu **identificador único**, o método deve seguir o padrão de nomenclatura <code>document.get...</code>.`,
+            enunciado: `A <strong>manipulação do DOM</strong> permite que o JavaScript altere o HTML dinamicamente. Para que o JS possa modificar ou interagir com um elemento HTML que possui um atributo <strong>ID</strong> definido, qual é o <strong>método padrão e mais eficiente</strong> para selecionar esse elemento?`,
+            alternativas: [
+                "document.getById(\"nome-do-id\")",
+                "document.getElementsByTagName(\"nome-do-id\")",
+                "document.getElementById(\"nome-do-id\")",
+                "document.querySelector(\"#nome-do-id\")"
+            ],
+            // RESPOSTA CORRIGIDA: A aspa dupla foi incluída diretamente para a comparação correta.
+            respostaCorreta: "document.getElementById(\"nome-do-id\")"
+        },
+        // Questão 10 (JS - Array: push)
+        {
+            id: 10,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: Arrays têm métodos nativos para adicionar ou remover itens. Qual método é usado para "empurrar" um novo elemento para o **final** de uma lista?`,
+            enunciado: `<strong>Arrays</strong> são estruturas de dados para armazenar listas. Em JavaScript, se você tem um array de frutas e quer adicionar o elemento "Uva" <strong>ao final da lista</strong>, preservando os elementos existentes, qual comando utiliza o <strong>método nativo correto</strong> para essa operação?
+            <div class="codigo-exemplo">
+let frutas = ["Maçã", "Banana", "Laranja"];
+            </div>`,
+            alternativas: [
+                "frutas.pop(\"Uva\");",
+                "frutas.shift(\"Uva\");",
+                "frutas.push(\"Uva\");",
+                "frutas.add(\"Uva\");"
+            ],
+            respostaCorreta: "frutas.push(\"Uva\");"
+        },
+        // --- NOVAS 10 QUESTÕES ADICIONADAS ABAIXO ---
+        // Questão 11 (HTML - Metadados)
+        {
+            id: 11,
+            // DICA MELHORADA
+            contexto: `Dica de HTML: Em um mundo globalizado, seu código precisa saber qual conjunto de caracteres usar para representar corretamente todos os símbolos, como letras acentuadas (ã, ç, é).`,
+            enunciado: `Em um documento HTML, a tag <code>&lt;meta charset="UTF-8"&gt;</code> é geralmente colocada dentro do <code>&lt;head&gt;</code>. Qual é o principal propósito desta tag no contexto de um site com caracteres acentuados (como o português)?`,
+            alternativas: [
+                "Define a cor de fundo da página.",
+                "Define o título que aparece na aba do navegador.",
+                "Garante o correto reconhecimento e exibição de todos os caracteres especiais e acentuações.",
+                "Cria um link para uma folha de estilo CSS externa."
+            ],
+            respostaCorreta: "Garante o correto reconhecimento e exibição de todos os caracteres especiais e acentuações."
+        },
+        // Questão 12 (HTML - Atributos)
+        {
+            id: 12,
+            // DICA MELHORADA
+            contexto: `Dica de HTML: Este atributo é vital para a **acessibilidade** (leitores de tela) e como um "plano B" caso a imagem não carregue, descrevendo o conteúdo visual.`,
+            enunciado: `Qual é o <strong>atributo obrigatório</strong> da tag <code>&lt;img&gt;</code> que deve ser preenchido com um texto que descreve a imagem, sendo essencial para a acessibilidade e para quando a imagem não puder ser carregada?`,
+            alternativas: [
+                "O atributo href.",
+                "O atributo src.",
+                "O atributo title.",
+                "O atributo alt."
+            ],
+            respostaCorreta: "O atributo alt."
+        },
+        // Questão 13 (CSS - Class Selector)
+        {
+            id: 13,
+            // DICA MELHORADA
+            contexto: `Dica de CSS: Seletores de Classe (<code>.</code>) são usados para agrupar elementos com um estilo comum. Pense no símbolo que precede o nome de uma classe no seu arquivo CSS.`,
+            enunciado: `Para estilizar todos os elementos HTML que possuem o atributo <code>class="destaque"</code>, independentemente de serem parágrafos, divs ou cabeçalhos, qual é a sintaxe correta do seletor CSS que deve ser utilizada?`,
+            alternativas: [
+                "O seletor #destaque.",
+                "O seletor destaque.",
+                "O seletor .destaque.",
+                "O seletor p.destaque."
+            ],
+            respostaCorreta: "O seletor .destaque."
+        },
+        // Questão 14 (CSS - Property: font-size)
+        {
+            id: 14,
+            // DICA MELHORADA
+            contexto: `Dica de CSS: As propriedades de fonte controlam a tipografia. A propriedade desejada é diretamente traduzida do inglês para o **tamanho** da fonte.`,
+            enunciado: `No CSS, qual propriedade é responsável por aumentar ou diminuir o <strong>tamanho do texto</strong> (caracteres) dentro de um elemento, utilizando valores como <code>16px</code>, <code>1.2em</code> ou <code>large</code>?`,
+            alternativas: [
+                "O atributo text-align.",
+                "A propriedade font-family.",
+                "A propriedade font-weight.",
+                "A propriedade font-size."
+            ],
+            respostaCorreta: "A propriedade font-size."
+        },
+        // Questão 15 (HTML - Link Target)
+        {
+            id: 15,
+            // DICA MELHORADA
+            contexto: `Dica de HTML: O atributo <code>target</code> define o **destino** do link. O valor para abrir uma nova janela ou aba é prefixado por um sublinhado (<code>_</code>).`,
+            enunciado: `Ao criar um hiperlink para um site externo, é comum querer que ele se abra em uma <strong>nova aba</strong> do navegador, para que o usuário não perca a página atual. Qual é o valor correto para o atributo <code>target</code> que garante esse comportamento?`,
+            alternativas: [
+                "<code>target=\"_self\"</code>",
+                "<code>target=\"_parent\"</code>",
+                "<code>target=\"_top\"</code>",
+                "<code>target=\"_blank\"</code>"
+            ],
+            respostaCorreta: "<code>target=\"_blank\"</code>"
+        },
+        // Questão 16 (JS - Math/Subtraction)
+        {
+            id: 16,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: As operações matemáticas seguem as regras básicas. O valor final é a diferença entre 100 e 35.`,
+            enunciado: `Considere o código JavaScript a seguir. Qual será o valor final da variável <strong>total</strong> após a execução da operação de <strong>subtração</strong>?
+            <div class="codigo-exemplo">
+let valorInicial = 100;
+let desconto = 35;
+let total = valorInicial - desconto;
+            </div>`,
+            alternativas: [
+                "100",
+                "35",
+                "65",
+                "135"
+            ],
+            respostaCorreta: "65"
+        },
+        // Questão 17 (JS - Conditional: Equality)
+        {
+            id: 17,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: O operador lógico OR (<code>||</code>) avalia se **pelo menos uma** das condições é verdadeira. A igualdade estrita (<code>===</code>) checa valor e tipo.`,
+            enunciado: `No JavaScript, o operador <strong>igualdade estrita</strong> (<code>===</code>) é fundamental para comparações. Analisando o código a seguir, o que será exibido no console?
+            <div class="codigo-exemplo">
+let dia = "Domingo";
+
+if (dia === "Sábado" || dia === "Domingo") {
+&nbsp;&nbsp;&nbsp;&nbsp;console.log("Fim de semana!");
+} else {
+&nbsp;&nbsp;&nbsp;&nbsp;console.log("Dia útil.");
+}
+            </div>`,
+            alternativas: [
+                "O texto \"Dia útil.\".",
+                "O código produzirá um erro de tipo (TypeError).",
+                "O texto \"Fim de semana!\".",
+                "A variável 'dia' é reatribuída."
+            ],
+            respostaCorreta: "O texto \"Fim de semana!\"."
+        },
+        // Questão 18 (JS - Function: Return)
+        {
+            id: 18,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: O comando <code>return</code> define o valor de saída da função. A função está calculando uma área: largura multiplicada pela altura.`,
+            enunciado: `Analise a função JavaScript <strong>calcularArea</strong>. Se chamarmos essa função com <code>let area = calcularArea(5, 4);</code>, qual será o valor final armazenado na variável <strong>area</strong>?
+            <div class="codigo-exemplo">
+function calcularArea(largura, altura) {
+&nbsp;&nbsp;&nbsp;&nbsp;let resultado = largura * altura;
+&nbsp;&nbsp;&nbsp;&nbsp;return resultado;
+}
+            </div>`,
+            alternativas: [
+                "<code>undefined</code>",
+                "O valor numérico 9.",
+                "O valor numérico 20.",
+                "O texto \"resultado\"."
+            ],
+            respostaCorreta: "O valor numérico 20."
+        },
+        // Questão 19 (JS/DOM - querySelector)
+        {
+            id: 19,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript/DOM: Qual método do DOM permite que você use a **sintaxe de seletores do CSS** (como <code>.classe</code> ou <code>#id</code>) para selecionar um elemento?`,
+            enunciado: `Qual método de manipulação do DOM em JavaScript permite selecionar o <strong>primeiro</strong> elemento que corresponde a um seletor CSS fornecido (por exemplo, <code>.minhaClasse</code> ou <code>#meuId</code>)?`,
+            alternativas: [
+                "document.getElementById()",
+                "document.getElementsByClassName()",
+                "document.querySelector()",
+                "document.selectElement()"
+            ],
+            respostaCorreta: "document.querySelector()"
+        },
+        // Questão 20 (JS - Array: length)
+        {
+            id: 20,
+            // DICA MELHORADA
+            contexto: `Dica de JavaScript: A propriedade <code>.length</code> retorna o número de elementos na lista. Lembre-se que a contagem para o <code>length</code> começa em 1.`,
+            enunciado: `Em um array de JavaScript, a propriedade <code>.length</code> é usada para saber quantos elementos o array contém. Qual será o valor impresso no console ao se executar o código a seguir?
+            <div class="codigo-exemplo">
+let listaTarefas = ["Comprar pão", "Estudar JS", "Lavar louça"];
+console.log(listaTarefas.length);
+            </div>`,
+            alternativas: [
+                "0",
+                "2",
+                "3",
+                "undefined"
+            ],
+            respostaCorreta: "3"
+        }
+    ];
+
+    // --- Funções de Ajuda ---
+    function embaralharArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function mostrarSecao(id) {
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('hidden');
+        });
+        document.getElementById(id).classList.remove('hidden');
+    }
+    
+    // --- Lógica de Tentativa Única (NOVA) ---
+    
+    /**
+     * Verifica se o RA já está marcado como completo no Local Storage.
+     * @param {string} ra - O RA do aluno.
+     * @returns {boolean} True se o RA já completou a prova.
+     */
+    function verificarRaUnico(ra) {
+        const rasCompletos = JSON.parse(localStorage.getItem(CHAVE_RA_COMPLETOS) || '{}');
+        // Usa `!!` para garantir que o resultado seja booleano
+        return !!rasCompletos[ra]; 
+    }
+    
+    /**
+     * Marca o RA como completo no Local Storage.
+     * @param {string} ra - O RA do aluno.
+     */
+    function marcarRaComoCompleto(ra) {
+        const rasCompletos = JSON.parse(localStorage.getItem(CHAVE_RA_COMPLETOS) || '{}');
+        rasCompletos[ra] = true; 
+        localStorage.setItem(CHAVE_RA_COMPLETOS, JSON.stringify(rasCompletos));
+    }
+
+    // --- Lógica Principal da Prova (MODIFICADA para seleção de 10) ---
+
+    function iniciarProva() {
+        provaIniciada = true;
+        
+        // 1. Embaralha o banco COMPLETO de questões
+        const bancoEmbaralhado = embaralharArray([...bancoQuestoes]);
+        
+        // 2. NOVO: Seleciona apenas as primeiras 10 questões (para ter 10 únicas e sorteadas)
+        questoesEmbaralhadas = bancoEmbaralhado.slice(0, 10);
+        
+        // 3. Prepara e embaralha as ALTERNATIVAS de cada questão
+        questoesEmbaralhadas.forEach(q => {
+            const alternativasComStatus = q.alternativas.map(alt => ({
+                texto: alt,
+                correta: alt === q.respostaCorreta
+            }));
+            q.alternativasEmbaralhadas = embaralharArray(alternativasComStatus);
+        });
+        
+        // 4. Reseta o índice e respostas
+        indiceQuestaoAtual = 0;
+        respostasAluno = [];
+        
+        // 5. Prepara o painel e exibe a primeira questão
+        document.getElementById('dados-aluno').innerHTML = 
+            `<i class="fas fa-user-tag"></i> <strong>Aluno:</strong> ${dadosAluno.nome} | <strong>RA:</strong> ${dadosAluno.ra} | <strong>Turma:</strong> ${dadosAluno.turma}`;
+        
+        mostrarSecao('prova');
+        exibirQuestaoAtual(); 
+    }
+
+    /**
+     * Função para exibir a questão atual (apenas uma por vez).
+     */
+    function exibirQuestaoAtual() {
+        if (indiceQuestaoAtual >= questoesEmbaralhadas.length) return;
+
+        const questao = questoesEmbaralhadas[indiceQuestaoAtual];
+        const totalQuestoes = questoesEmbaralhadas.length; // Será sempre 10
+        const areaQuestao = document.getElementById('area-questao');
+
+        // 1. Atualiza o Título
+        document.getElementById('titulo-questao-atual').textContent = `Questão ${indiceQuestaoAtual + 1} de ${totalQuestoes}`;
+
+        // 2. Constrói o HTML da questão
+        let htmlAlternativas = '<div class="questao-completa">';
+        
+        // Contexto/Dica
+        htmlAlternativas += questao.contexto ? `<div class="contexto-dica">${questao.contexto}</div>` : '';
+        
+        // Enunciado
+        htmlAlternativas += `<p>${questao.enunciado}</p>`;
+
+        // Alternativas
+        htmlAlternativas += '<div id="alternativas-container">';
+        questao.alternativasEmbaralhadas.forEach((alt, index) => {
+            const inputId = `q${questao.id}-alt${index}`; 
+            
+            // O 'name' é fixo (ex: 'resposta-unica') pois só há uma questão no formulário por vez.
+            // Aqui usamos a codificação de HTML entities (ex: &quot;) no value
+            htmlAlternativas += `
+                <label for="${inputId}" class="alternativa">
+                    <input type="radio" 
+                           id="${inputId}" 
+                           name="resposta-unica" 
+                           value="${alt.texto.replace(/"/g, '&quot;')}"
+                           required> 
+                    <span>${alt.texto}</span>
+                </label>
+            `;
+        });
+        htmlAlternativas += '</div></div>';
+        
+        areaQuestao.innerHTML = htmlAlternativas;
+
+        // 3. Gerencia a visibilidade dos botões
+        const btnProximo = document.getElementById('btn-proximo');
+        const btnFinalizar = document.getElementById('btn-finalizar');
+
+        if (indiceQuestaoAtual < totalQuestoes - 1) {
+            btnProximo.classList.remove('hidden');
+            btnFinalizar.classList.add('hidden');
+        } else {
+            btnProximo.classList.add('hidden');
+            btnFinalizar.classList.remove('hidden');
+        }
+        
+        // Esconde o alerta de obrigatoriedade
+        document.getElementById('alerta-obrigatorio').classList.add('hidden');
+    }
+
+    /**
+     * Função para salvar a resposta atual e avançar para a próxima questão ou finalizar.
+     */
+    function proximaQuestao() {
+        const form = document.getElementById('form-questao-unica');
+        const questao = questoesEmbaralhadas[indiceQuestaoAtual];
+        
+        // Tenta encontrar a alternativa selecionada (name="resposta-unica")
+        const respostaSelecionadaInput = form.querySelector('input[name="resposta-unica"]:checked');
+        const alertaObrigatorio = document.getElementById('alerta-obrigatorio');
+
+        if (!respostaSelecionadaInput) {
+            alertaObrigatorio.classList.remove('hidden');
+            window.scrollTo(0, 0); // Rola para o topo para mostrar o alerta
+            return;
+        }
+
+        alertaObrigatorio.classList.add('hidden');
+        
+        // 1. Salva a resposta no array de respostas e marca se acertou
+        const respostaValorCodificada = respostaSelecionadaInput.value;
+        // CORREÇÃO: Decodifica HTML entities (ex: &quot; -> ") para comparação
+        const respostaValor = respostaValorCodificada.replace(/&quot;/g, '"'); 
+        
+        // A resposta correta do banco deve ser tratada aqui para garantir a comparação exata.
+        // O replace abaixo garante que qualquer string de resposta que contenha &quot; seja tratada.
+        const respostaCorretaLimpa = questao.respostaCorreta.replace(/&quot;/g, '"'); 
+        
+        const acertou = respostaValor === respostaCorretaLimpa;
+        
+        respostasAluno.push({
+            id: questao.id,
+            enunciado: questao.enunciado, 
+            contexto: questao.contexto, 
+            respostaAluno: respostaValor, 
+            respostaCorreta: respostaCorretaLimpa, // Salva a resposta correta limpa também
+            acertou: acertou
+        });
+
+        // 2. Limpa o formulário para a próxima questão
+        form.reset(); 
+
+        // 3. Avança ou finaliza
+        if (indiceQuestaoAtual < questoesEmbaralhadas.length - 1) {
+            indiceQuestaoAtual++;
+            exibirQuestaoAtual();
+            window.scrollTo(0, 0); // Rola para o topo para a nova questão
+        } else {
+            // Última questão: Finaliza a prova
+            provaIniciada = false;
+            processarResultado(); 
+        }
+    }
+
+    /**
+     * Calcula o resultado a partir do array de respostas salvas.
+     */
+    function processarResultado() {
+        let acertos = 0;
+        const totalQuestoes = respostasAluno.length;
+
+        // Itera sobre as respostas salvas
+        respostasAluno.forEach(resp => {
+            if (resp.acertou) {
+                acertos++;
+            }
+        });
+
+        // Calcula a nota (escala de 0 a 10)
+        const nota = (acertos / totalQuestoes) * 10; 
+
+        // Envia o resultado para a planilha e salva localmente
+        enviarResultado(nota, acertos, totalQuestoes); 
+    }
+    
+    // CORREÇÃO: Função de envio ajustada para não travar e garantir a exibição do gabarito.
+    async function enviarResultado(nota, acertos, total) {
+        
+        // 1. FORMATA O GABARITO DETALHADO 
+        const gabaritoDetalhado = respostasAluno.map(r => 
+            `Q${r.id}: ${r.respostaAluno} (${r.acertou ? 'ACERTO' : 'ERRO'})`
+        ).join(' | ');
+        
+        const dadosParaPlanilha = {
+            nome: dadosAluno.nome,
+            ra: dadosAluno.ra,
+            turma: dadosAluno.turma,
+            nota: nota.toFixed(2), // Formata a nota para o envio
+            acertos: acertos,
+            totalQuestoes: total,
+            dataHora: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+            gabaritoDetalhado: gabaritoDetalhado 
+        };
+        
+        let sucessoEnvio = false;
+
+        try {
+            // Mostra a seção de conclusão temporária de envio
+            mostrarSecao('conclusao');
+            document.getElementById('conclusao').innerHTML = `
+                <h2>Enviando Resultados... <i class="fas fa-sync-alt fa-spin"></i></h2>
+                <p>Aguarde enquanto sua nota é salva. (Incluindo respostas detalhadas)</p>
+            `;
+
+            const params = new URLSearchParams(dadosParaPlanilha);
+            
+            const response = await fetch(ENDPOINT_URL, {
+                method: 'POST', 
+                mode: 'cors',    
+                cache: 'no-cache',
+                body: params.toString(), 
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                }
+            });
+            
+            if (response.ok) {
+                sucessoEnvio = true;
+            } else {
+                console.error('Erro ao enviar dados. Status:', response.status);
+                sucessoEnvio = false;
+            }
+        } catch (error) {
+            // Este bloco captura falhas de rede, CORS ou problemas de URL.
+            console.error('Erro de rede ou Apps Script:', error);
+            sucessoEnvio = false;
+        } finally {
+            // ESTA É A CORREÇÃO PRINCIPAL: O código executa o salvamento local e a exibição do gabarito,
+            // independentemente do sucesso do envio para o Google Apps Script.
+            
+            // Salva o resultado no Local Storage (para a Área do Professor)
+            salvarResultadoLocal(dadosParaPlanilha); 
+            
+            // Marca o RA como completo no local storage (para evitar duplicidade)
+            marcarRaComoCompleto(dadosAluno.ra); 
+            
+            // Exibe o gabarito.
+            mostrarGabarito(nota, acertos, total, sucessoEnvio); 
+        }
+    }
+    
+    /**
+     * Exibe a nota e o gabarito detalhado na tela.
+     */
+    function mostrarGabarito(nota, acertos, total, sucessoEnvio) {
+        // 1. Ativa o bloqueio de cópia/print para a seção de gabarito
+        document.body.classList.add('bloquear-copia-gabarito');
+        
+        // 2. Exibe a seção de gabarito
+        mostrarSecao('conclusao-gabarito');
+        window.scrollTo(0, 0); 
+        
+        const resumoNotaDiv = document.getElementById('resumo-nota');
+        const notaFormatada = nota.toFixed(2);
+        const corNota = nota >= 7 ? 'var(--cor-sucesso)' : 'var(--cor-erro)';
+
+        let statusEnvioHTML = '';
+        if (sucessoEnvio) {
+             statusEnvioHTML = '<p style="color: var(--cor-sucesso); font-weight: bold;"><i class="fas fa-check-circle"></i> Resultados enviados com sucesso!</p>';
+        } else {
+             statusEnvioHTML = '<p style="color: var(--cor-erro); font-weight: bold;"><i class="fas fa-exclamation-triangle"></i> ERRO ao enviar. Sua nota foi calculada localmente, avise o professor.</p>';
+        }
+
+        resumoNotaDiv.innerHTML = `
+            ${statusEnvioHTML}
+            <h2 style="color: var(--cor-principal); font-size: 2.2rem; margin-top: 10px;">
+                NOTA FINAL: <span style="color: ${corNota};">${notaFormatada}</span> / 10.00
+            </h2>
+            <p style="font-size: 1.1rem; font-weight: 500;">
+                <span style="color: var(--cor-sucesso);">${acertos} Acerto(s)</span> de ${total} Questões.
+            </p>
+        `;
+
+        const gabaritoDetalhadoContainer = document.getElementById('gabarito-detalhado-container');
+        let htmlGabarito = '';
+
+        respostasAluno.forEach((resp, index) => {
+            const numeroQuestao = index + 1;
+            const statusIcone = resp.acertou 
+                ? `<i class="fas fa-check-circle" style="color: var(--cor-sucesso);"></i> Acerto` 
+                : `<i class="fas fa-times-circle" style="color: var(--cor-erro);"></i> Erro`;
+            const corBorda = resp.acertou ? 'var(--cor-sucesso)' : 'var(--cor-erro)';
+
+            htmlGabarito += `
+                <div class="card" style="border: 2px solid ${corBorda}; padding: 25px;">
+                    <h4 style="color: var(--cor-principal); margin-top: 0;">Questão ${numeroQuestao}: ${statusIcone}</h4>
+                    
+                    ${resp.contexto ? `<div class="contexto-dica">${resp.contexto}</div>` : ''}
+
+                    <p style="font-weight: 500; font-size: 1.05rem;">
+                        ${resp.enunciado}
+                    </p>
+                    
+                    <div style="margin-top: 20px;">
+                        <p style="color: var(--cor-erro); font-weight: 700;">Sua Resposta: <span>${resp.respostaAluno}</span></p>
+                        <p style="color: var(--cor-sucesso); font-weight: 700; margin-top: 10px;">Resposta Correta: <span>${resp.respostaCorreta}</span></p>
+                    </div>
+                </div>
+            `;
+        });
+
+        gabaritoDetalhadoContainer.innerHTML = htmlGabarito;
+    }
+    
+    // --- Funções de Eventos e Formulários (MODIFICADO para checar RA) ---
+    
+    document.getElementById('form-inicial').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Coleta e normaliza o RA (para evitar duplicidade por diferença de maiúsculas/minúsculas ou espaços)
+        dadosAluno = {
+            nome: document.getElementById('nome').value,
+            ra: document.getElementById('ra').value.trim().toUpperCase(),
+            turma: document.getElementById('turma').value
+        };
+        
+        // NOVO: Checagem de tentativa única por RA
+        if (verificarRaUnico(dadosAluno.ra)) {
+            alert("Atenção: O RA " + dadosAluno.ra + " já finalizou esta prova e não pode ser reenviada.");
+            return; // Bloqueia a progressão
+        }
+        
+        mostrarSecao('instrucoes');
+    });
+
+    document.getElementById('btn-iniciar-prova').addEventListener('click', iniciarProva);
+
+    // --- Lógica de Segurança Anti-Fraude (Ajustada) ---
+
+    function reiniciarProva() {
+        if (!provaIniciada) return; 
+        
+        provaIniciada = false;
+        // Remove a classe de bloqueio de gabarito caso tenha sido ativada antes de reiniciar
+        document.body.classList.remove('bloquear-copia-gabarito'); 
+        dadosAluno = {};
+
+        const bloqueioAlerta = document.getElementById('bloqueio-alerta');
+        bloqueioAlerta.style.display = 'flex';
+        
+        setTimeout(() => {
+            bloqueioAlerta.style.display = 'none';
+            mostrarSecao('pagina-inicial');
+            document.getElementById('form-inicial').reset();
+            document.getElementById('form-questao-unica').reset();
+        }, 5000);
+    }
+
+    // Adiciona o parâmetro opcional para evitar o bloqueio ao sair do gabarito (após a prova)
+    function retornarParaInstrucoes(semReinicializacao = false) {
+        document.getElementById('bloqueio-alerta').style.display = 'none';
+        
+        if (semReinicializacao) {
+            // Se vier do gabarito, desliga o bloqueio de cópia e volta
+            document.body.classList.remove('bloquear-copia-gabarito'); 
+        }
+        
+        mostrarSecao('pagina-inicial');
+        document.getElementById('form-inicial').reset();
+        document.getElementById('form-questao-unica').reset();
+    }
+
+    window.addEventListener('blur', reiniciarProva);
+    
+    window.addEventListener('keydown', function(e) {
+        // Bloqueia F5, Ctrl+R, Ctrl+P, F12, PrintScreen
+        if (provaIniciada && (e.key === 'F5' || (e.ctrlKey && e.key === 'r') || (e.ctrlKey && e.key === 'p') || e.key === 'PrintScreen' || e.key === 'F12')) {
+            e.preventDefault();
+            reiniciarProva();
+        }
+        
+        // Bloqueia Ctrl+Shift+I (Chrome/Edge Dev Tools) e Ctrl+Shift+J/K (Firefox)
+        if (provaIniciada && e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'K')) {
+             e.preventDefault();
+             reiniciarProva();
+        }
+    });
+
+    document.addEventListener('copy', function(e) {
+        if (provaIniciada || document.body.classList.contains('bloquear-copia-gabarito')) {
+            e.preventDefault();
+            reiniciarProva(); // Mesmo se for no gabarito, perde a sessão.
+        }
+    });
+    
+    // --- Área do Professor (MODIFICADA para incluir controle de RAs únicos) ---
+    
+    document.getElementById('link-professor').addEventListener('click', function(e) {
+        e.preventDefault();
+        mostrarSecao('area-professor');
+        document.getElementById('senha-professor').focus();
+    });
+
+    document.getElementById('form-professor').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const senha = document.getElementById('senha-professor').value;
+        const alertaSenha = document.getElementById('alerta-senha');
+        
+        if (senha === SENHA_PROFESSOR) {
+            alertaSenha.classList.add('hidden');
+            document.getElementById('resultados-professor').classList.remove('hidden');
+            carregarResultadosLocal();
+            carregarStatusRasCompletos(); // NOVO: Carrega o status dos RAs bloqueados
+        } else {
+            alertaSenha.classList.remove('hidden');
+        }
+        this.reset();
+    });
+
+    function salvarResultadoLocal(resultado) {
+        const resultados = JSON.parse(localStorage.getItem(CHAVE_LOCAL_STORAGE) || '[]');
+        
+        // Remove RA duplicado se existir (pode ocorrer se a rede falhar e o aluno tentar várias vezes)
+        const resultadosFiltrados = resultados.filter(res => res.ra !== resultado.ra);
+        
+        resultadosFiltrados.push(resultado);
+        localStorage.setItem(CHAVE_LOCAL_STORAGE, JSON.stringify(resultadosFiltrados));
+    }
+
+    function carregarResultadosLocal() {
+        const resultados = JSON.parse(localStorage.getItem(CHAVE_LOCAL_STORAGE) || '[]');
+        const agrupados = resultados.reduce((acc, res) => {
+            if (!acc[res.turma]) {
+                acc[res.turma] = [];
+            }
+            acc[res.turma].push(res);
+            return acc;
+        }, {});
+
+        const areaResultados = document.getElementById('resultados-por-turma');
+        areaResultados.innerHTML = ''; 
+
+        for (const turma in agrupados) {
+            let html = `
+                <div class="estatisticas-box">
+                    <h4>Turma: ${turma} (${agrupados[turma].length} alunos)</h4>
+                    <table id="tabela-resultados">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>RA</th>
+                                <th>Nota</th>
+                                <th>Acertos</th>
+                                <th>Data/Hora</th>
+                                <th>Detalhes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            agrupados[turma].sort((a, b) => parseFloat(b.nota) - parseFloat(a.nota));
+
+            agrupados[turma].forEach(res => {
+                const detalhes = res.gabaritoDetalhado || 'N/A';
+                
+                html += `
+                    <tr>
+                        <td>${res.nome}</td>
+                        <td>${res.ra}</td>
+                        <td style="font-weight: bold; color: ${parseFloat(res.nota) >= 7 ? 'var(--cor-sucesso)' : 'var(--cor-erro)'};">${res.nota}</td>
+                        <td>${res.acertos}</td>
+                        <td>${res.dataHora}</td>
+                        <td title="${detalhes}" style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${detalhes}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            areaResultados.innerHTML += html;
+        }
+
+        if (resultados.length === 0) {
+            areaResultados.innerHTML = '<p style="text-align: center; color: var(--cor-alerta);">Nenhum resultado encontrado no armazenamento local.</p>';
+        }
+    }
+    
+    // NOVO: Exibe o status de RAs únicos
+    function carregarStatusRasCompletos() {
+        const rasCompletos = JSON.parse(localStorage.getItem(CHAVE_RA_COMPLETOS) || '{}');
+        const listaRAs = Object.keys(rasCompletos).sort();
+        const divStatus = document.getElementById('ras-completos-status');
+        
+        if (listaRAs.length === 0) {
+            divStatus.innerHTML = '<p style="font-weight: bold; color: var(--cor-sucesso);"><i class="fas fa-unlock"></i> Nenhum RA bloqueado. Todos podem realizar a prova.</p>';
+        } else {
+            divStatus.innerHTML = `
+                <p><strong>Total de RAs que completaram:</strong> ${listaRAs.length}</p>
+                <p><strong>RAs bloqueados:</strong> ${listaRAs.join(', ')}</p>
+            `;
+        }
+    }
+    
+    // NOVO: Função para resetar a lista de RAs únicos
+    document.getElementById('btn-limpar-ras-unicos').addEventListener('click', function() {
+        if (confirm("ATENÇÃO: Isso apagará o registro de TODOS os RAs que já fizeram a prova, permitindo-lhes tentar novamente. Tem certeza?")) {
+            localStorage.removeItem(CHAVE_RA_COMPLETOS);
+            carregarStatusRasCompletos(); 
+            alert("Registro de tentativas únicas (RAs) limpo com sucesso!");
+        }
+    });
+
+
+    document.getElementById('btn-limpar-resultados').addEventListener('click', function() {
+        if (confirm("ATENÇÃO: Isso apagará TODOS os resultados armazenados localmente (no seu navegador). Tem certeza?")) {
+            localStorage.removeItem(CHAVE_LOCAL_STORAGE);
+            carregarResultadosLocal(); 
+            alert("Resultados locais limpos com sucesso!");
+        }
+    });
+
+    mostrarSecao('pagina-inicial');
+</script>
+</body>
+</html>
